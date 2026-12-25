@@ -2,7 +2,7 @@
 import { useState, useRef } from 'react';
 import { FaRuler, FaTh, FaPalette, FaFileInvoiceDollar, FaCheck, FaDownload, FaSpinner } from 'react-icons/fa';
 import SalesViewer3D from '../components/SalesViewer3D';
-import materialsData from '../../../data/materials.json';
+import { materialsData } from '../data/materials';
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
 import toast from 'react-hot-toast';
@@ -274,17 +274,7 @@ export default function SalesConfigurator() {
                                     />
                                 </div>
 
-                                <div>
-                                    <div className="flex justify-between mb-1">
-                                        <span className="text-xs text-gray-500">Módulos (Muro A)</span>
-                                        <span className="text-xs font-bold">{config.modules}</span>
-                                    </div>
-                                    <input type="range" min="1" max="5" step="1"
-                                        value={config.modules}
-                                        onChange={(e) => updateDimension('modules', e.target.value)}
-                                        className="w-full accent-brand-wood h-2 bg-gray-200 rounded-lg"
-                                    />
-                                </div>
+
                             </div>
                         </div>
                     )}
@@ -297,16 +287,41 @@ export default function SalesConfigurator() {
                                 <div className="flex p-1 bg-gray-100 rounded-lg mb-4">
                                     <button
                                         onClick={() => setActiveWall('A')}
-                                        className={`flex - 1 py - 2 text - sm font - bold rounded - md transition - all ${activeWall === 'A' ? 'bg-white text-brand-wood shadow-sm' : 'text-gray-500'} `}
+                                        className={`flex-1 py-2 text-sm font-bold rounded-md transition-all ${activeWall === 'A' ? 'bg-white text-brand-wood shadow-sm' : 'text-gray-500'}`}
                                     >
                                         Muro A (Principal)
                                     </button>
                                     <button
                                         onClick={() => setActiveWall('B')}
-                                        className={`flex - 1 py - 2 text - sm font - bold rounded - md transition - all ${activeWall === 'B' ? 'bg-white text-brand-wood shadow-sm' : 'text-gray-500'} `}
+                                        className={`flex-1 py-2 text-sm font-bold rounded-md transition-all ${activeWall === 'B' ? 'bg-white text-brand-wood shadow-sm' : 'text-gray-500'}`}
                                     >
                                         Muro B (Lateral)
                                     </button>
+                                </div>
+                            )}
+
+                            {/* Module Count Slider - Moved from Step 1 */}
+                            {(config.layout === 'linear' || activeWall === 'A') && (
+                                <div className="mb-4 bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+                                    <div className="flex justify-between mb-2">
+                                        <div>
+                                            <span className="text-sm font-bold text-gray-700 block">Cantidad de Módulos (Muro A)</span>
+                                            <span className="text-xs text-gray-400">Define cuántas divisiones verticales tendrá tu clóset.</span>
+                                        </div>
+                                        <span className="text-lg font-bold text-brand-wood bg-brand-wood/10 px-3 py-1 rounded-lg h-fit">{config.modules}</span>
+                                    </div>
+                                    <input type="range" min="1" max="5" step="1"
+                                        value={config.modules}
+                                        onChange={(e) => updateDimension('modules', e.target.value)}
+                                        className="w-full accent-brand-wood h-2 bg-gray-200 rounded-lg cursor-pointer appearance-none"
+                                    />
+                                    <div className="flex justify-between text-xs text-gray-400 mt-2 px-1">
+                                        <span>1</span>
+                                        <span>2</span>
+                                        <span>3</span>
+                                        <span>4</span>
+                                        <span>5</span>
+                                    </div>
                                 </div>
                             )}
 

@@ -8,7 +8,7 @@ export const useConfiguratorStore = create((set) => ({
     modules: 3,
 
     // Material
-    melamine: 'roble_nordico',
+    melamine: 'negro_forest',
     thickness: 18,
 
     // Customer data
@@ -28,6 +28,7 @@ export const useConfiguratorStore = create((set) => ({
     doorsOpen: false,
     internalConfig: {}, // { moduleIndex: 'type' } e.g. {0: 'shelves', 1: 'drawers'}
     internalConfigExtras: {}, // { moduleIndex: { drawers: 3 } }
+    zocaloHeight: 10, // 8, 10, 12 cm
 
     // Actions
     setDimension: (key, value) => set((state) => {
@@ -50,6 +51,7 @@ export const useConfiguratorStore = create((set) => ({
             [index]: { ...state.internalConfigExtras?.[index], [key]: value }
         }
     })),
+    setZocaloHeight: (zocaloHeight) => set({ zocaloHeight }),
     setCustomer: (customer) => set({ customer }),
     setQuote: (quote) => set({ quote }),
 
@@ -60,6 +62,7 @@ export const useConfiguratorStore = create((set) => ({
         modules: 3,
         melamine: 'roble_nordico',
         thickness: 18,
+        zocaloHeight: 10,
         hasDoors: true,
         doorsOpen: false,
         internalConfig: {},

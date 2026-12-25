@@ -1,40 +1,184 @@
 {
     "melamine": [
         {
-            "id": "roble_nordico",
-            "name": "Roble Nórdico",
-            "category": "wood_tones",
-            "thickness_15mm": 1250.00,
-            "thickness_18mm": 1450.00,
-            "texture": "/textures/roble_nordico.jpg",
-            "color_hex": "#8B6F47"
-        },
-        {
-            "id": "blanco_oslo",
-            "name": "Blanco Oslo",
+            "id": "negro_forest",
+            "name": "Negro Forest",
             "category": "neutrals",
-            "thickness_15mm": 1100.00,
-            "thickness_18mm": 1300.00,
-            "texture": "/textures/blanco_oslo.jpg",
-            "color_hex": "#F5F5F0"
+            "thickness_15mm": 1250,
+            "thickness_18mm": 1450,
+            "texture": "/assets/textures/negro_forest.png",
+            "color_hex": "#2C2C2C"
         },
         {
-            "id": "nogal_terracota",
-            "name": "Nogal Terracota",
+            "id": "romero",
+            "name": "Romero",
             "category": "wood_tones",
-            "thickness_15mm": 1350.00,
-            "thickness_18mm": 1550.00,
-            "texture": "/textures/nogal_terracota.jpg",
-            "color_hex": "#5D4037"
+            "thickness_15mm": 1250,
+            "thickness_18mm": 1450,
+            "texture": "/assets/textures/romero.jpg",
+            "color_hex": "#8D7B68"
         },
         {
-            "id": "gris_humo",
-            "name": "Gris Humo",
+            "id": "tulum",
+            "name": "Tulum",
+            "category": "wood_tones",
+            "thickness_15mm": 1250,
+            "thickness_18mm": 1450,
+            "texture": "/assets/textures/tulum.png",
+            "color_hex": "#C2B280"
+        },
+        {
+            "id": "sisal",
+            "name": "Sisal",
+            "category": "wood_tones",
+            "thickness_15mm": 1250,
+            "thickness_18mm": 1450,
+            "texture": "/assets/textures/sisal.jpg",
+            "color_hex": "#E0D7C6"
+        },
+        {
+            "id": "ambar",
+            "name": "Ámbar",
+            "category": "wood_tones",
+            "thickness_15mm": 1250,
+            "thickness_18mm": 1450,
+            "texture": "/assets/textures/ambar.jpg",
+            "color_hex": "#FFBF00"
+        },
+        {
+            "id": "filigrana",
+            "name": "Filigrana",
+            "category": "wood_tones",
+            "thickness_15mm": 1250,
+            "thickness_18mm": 1450,
+            "texture": "/assets/textures/filigrana.jpg",
+            "color_hex": "#D4C4A8"
+        },
+        {
+            "id": "copal",
+            "name": "Copal",
+            "category": "wood_tones",
+            "thickness_15mm": 1250,
+            "thickness_18mm": 1450,
+            "texture": "/assets/textures/copal.jpg",
+            "color_hex": "#A0522D"
+        },
+        {
+            "id": "oporto",
+            "name": "Oporto",
+            "category": "wood_tones",
+            "thickness_15mm": 1250,
+            "thickness_18mm": 1450,
+            "texture": "/assets/textures/oporto.jpg",
+            "color_hex": "#4B3621"
+        },
+        {
+            "id": "malta",
+            "name": "Malta",
+            "category": "wood_tones",
+            "thickness_15mm": 1250,
+            "thickness_18mm": 1450,
+            "texture": "/assets/textures/malta.jpg",
+            "color_hex": "#D2B48C"
+        },
+        {
+            "id": "turmalina",
+            "name": "Turmalina",
+            "category": "wood_tones",
+            "thickness_15mm": 1250,
+            "thickness_18mm": 1450,
+            "texture": "/assets/textures/turmalina.jpg",
+            "color_hex": "#708090"
+        },
+        {
+            "id": "chardonnay",
+            "name": "Chardonnay",
+            "category": "wood_tones",
+            "thickness_15mm": 1250,
+            "thickness_18mm": 1450,
+            "texture": "/assets/textures/chardonnay.jpg",
+            "color_hex": "#F5DEB3"
+        },
+        {
+            "id": "rioja",
+            "name": "Rioja",
+            "category": "wood_tones",
+            "thickness_15mm": 1250,
+            "thickness_18mm": 1450,
+            "texture": "/assets/textures/rioja.jpg",
+            "color_hex": "#800020"
+        },
+        {
+            "id": "latte",
+            "name": "Latte",
             "category": "neutrals",
-            "thickness_15mm": 1150.00,
-            "thickness_18mm": 1350.00,
-            "texture": "/textures/gris_humo.jpg",
-            "color_hex": "#9E9E9E"
+            "thickness_15mm": 1250,
+            "thickness_18mm": 1450,
+            "texture": "/assets/textures/latte.jpg",
+            "color_hex": "#FFFDD0"
+        },
+        {
+            "id": "niquel",
+            "name": "Níquel",
+            "category": "neutrals",
+            "thickness_15mm": 1250,
+            "thickness_18mm": 1450,
+            "texture": "/assets/textures/niquel.png",
+            "color_hex": "#727472"
+        },
+        {
+            "id": "zafiro",
+            "name": "Zafiro",
+            "category": "neutrals",
+            "thickness_15mm": 1250,
+            "thickness_18mm": 1450,
+            "texture": "/assets/textures/zafiro.png",
+            "color_hex": "#0F52BA"
+        },
+        {
+            "id": "anahuac",
+            "name": "Anáhuac",
+            "category": "wood_tones",
+            "thickness_15mm": 1250,
+            "thickness_18mm": 1450,
+            "texture": "/assets/textures/anahuac.jpg",
+            "color_hex": "#8B4513"
+        },
+        {
+            "id": "encino_polar",
+            "name": "Encino Polar",
+            "category": "wood_tones",
+            "thickness_15mm": 1250,
+            "thickness_18mm": 1450,
+            "texture": "/assets/textures/encino_polar.jpg",
+            "color_hex": "#DCDCDC"
+        },
+        {
+            "id": "monarca",
+            "name": "Monarca",
+            "category": "wood_tones",
+            "thickness_15mm": 1250,
+            "thickness_18mm": 1450,
+            "texture": "/assets/textures/monarca.jpg",
+            "color_hex": "#D2691E"
+        },
+        {
+            "id": "roble_merida",
+            "name": "Roble Mérida",
+            "category": "wood_tones",
+            "thickness_15mm": 1250,
+            "thickness_18mm": 1450,
+            "texture": "/assets/textures/roble_merida.jpg",
+            "color_hex": "#CD853F"
+        },
+        {
+            "id": "nogal_neo",
+            "name": "Nogal Neo",
+            "category": "wood_tones",
+            "thickness_15mm": 1250,
+            "thickness_18mm": 1450,
+            "texture": "/assets/textures/nogal_neo.jpg",
+            "color_hex": "#8B4513"
         }
     ]
 }

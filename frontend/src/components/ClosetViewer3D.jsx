@@ -4,7 +4,7 @@ import { OrbitControls, PerspectiveCamera, Environment } from '@react-three/drei
 import { useTexture } from '@react-three/drei';
 import * as THREE from 'three';
 
-function ClosetModel({ width, height, depth, modules, melamine, hasDoors, doorsOpen, internalConfig = {}, internalConfigExtras = {} }) {
+function ClosetModel({ width, height, depth, modules, melamine, hasDoors, doorsOpen, internalConfig = {}, internalConfigExtras = {}, zocaloHeight = 10 }) {
     const texture = useTexture(melamine.texture);
 
     // Configure texture for realistic wood grain
@@ -16,42 +16,55 @@ function ClosetModel({ width, height, depth, modules, melamine, hasDoors, doorsO
     const h = height / 1000;
     const d = depth / 1000;
     const thickness = 0.018; // 18mm panels
+    const zocaloH = zocaloHeight / 100; // Convert cm to m
 
     // Calculate module width
     const moduleWidth = w / modules;
+
+    // Usable height for modules (total height - zocalo - thickness of top/bottom panels)
+    // Actually, zocalo is usually separate at bottom. 
+    // Let's assume 'height' is TOTAL height. So internal module height starts above zocalo.
+    const internalH = h - zocaloH;
 
     const renderModuleContent = (moduleIndex, xPos) => {
         const type = internalConfig[moduleIndex] || 'shelves';
         // Content area dimensions (internal)
         const innerW = moduleWidth - thickness;
-        const innerH = h - thickness * 2;
+        const innerH = internalH - thickness * 2; // Subtract top/bottom panels thickness from internal area
+
+        // Shift content UP by zocaloH/2 because the group will be centered or positioned differently
+        // Standard position logic in original code seems to be centered around 0.
+        // We need to adjust Y positions to account for zocalo.
+
+        const yOffset = zocaloH / 2; // Shift up by half zocalo height to recenter in valid area
 
         switch (type) {
             case 'drawers': // Dynamic Drawers
                 const drawerCount = internalConfigExtras[moduleIndex]?.drawers || 3;
                 return (
-                    <group position={[xPos, 0, 0]}>
+                    <group position={[xPos, yOffset, 0]}>
                         {/* Dynamic Drawers */}
                         {Array.from({ length: drawerCount }).map((_, i) => (
-                            <mesh key={`drawer-${i}`} position={[0, -h / 2 + thickness + 0.1 + (i * 0.2), d / 2 - 0.02]}>
+                            <mesh key={`drawer-${i}`} position={[0, -internalH / 2 + thickness + 0.1 + (i * 0.2), d / 2 - 0.02]}>
                                 <boxGeometry args={[innerW - 0.005, 0.19, 0.02]} /> {/* Drawer Front */}
                                 <meshStandardMaterial map={texture} roughness={0.6} />
                             </mesh>
                         ))}
-                        {/* Drawer boxes (behind fronts) - simplified */}
+                        {/* Drawer boxes */}
                         {Array.from({ length: drawerCount }).map((_, i) => (
-                            <mesh key={`drawerbox-${i}`} position={[0, -h / 2 + thickness + 0.1 + (i * 0.2), 0]}>
+                            <mesh key={`drawerbox-${i}`} position={[0, -internalH / 2 + thickness + 0.1 + (i * 0.2), 0]}>
                                 <boxGeometry args={[innerW - 0.01, 0.18, d - 0.05]} />
                                 <meshStandardMaterial color="#333" />
                             </mesh>
                         ))}
 
                         {/* 2 Shelves above */}
-                        <mesh position={[0, 0.1, 0]}>
+                        <mesh position={[0, 0.1 + internalH / 2 - 0.8, 0]}> {/* Adjusted roughly */}
+                            {/* Correct logic: Place relative to internalH */}
                             <boxGeometry args={[innerW, thickness, d - 0.05]} />
                             <meshStandardMaterial map={texture} />
                         </mesh>
-                        <mesh position={[0, 0.5, 0]}>
+                        <mesh position={[0, 0.5 + internalH / 2 - 0.8, 0]}>
                             <boxGeometry args={[innerW, thickness, d - 0.05]} />
                             <meshStandardMaterial map={texture} />
                         </mesh>
@@ -59,14 +72,14 @@ function ClosetModel({ width, height, depth, modules, melamine, hasDoors, doorsO
                 );
             case 'hanging_long': // 1 Rod + 1 Shelf
                 return (
-                    <group position={[xPos, 0, 0]}>
+                    <group position={[xPos, yOffset, 0]}>
                         {/* Shelf High */}
-                        <mesh position={[0, h / 2 - 0.4, 0]}>
+                        <mesh position={[0, internalH / 2 - 0.4, 0]}>
                             <boxGeometry args={[innerW, thickness, d - 0.05]} />
                             <meshStandardMaterial map={texture} />
                         </mesh>
                         {/* Rod */}
-                        <mesh position={[0, h / 2 - 0.5, 0]}>
+                        <mesh position={[0, internalH / 2 - 0.5, 0]}>
                             <cylinderGeometry args={[0.01, 0.01, innerW - 0.01]} rotation={[0, 0, Math.PI / 2]} />
                             <meshStandardMaterial color="#aaa" metalness={0.8} roughness={0.2} />
                         </mesh>
@@ -74,24 +87,24 @@ function ClosetModel({ width, height, depth, modules, melamine, hasDoors, doorsO
                 );
             case 'hanging_short': // 2 Rods + 1 Shelf
                 return (
-                    <group position={[xPos, 0, 0]}>
+                    <group position={[xPos, yOffset, 0]}>
                         {/* Shelf Mid */}
                         <mesh position={[0, 0, 0]}>
                             <boxGeometry args={[innerW, thickness, d - 0.05]} />
                             <meshStandardMaterial map={texture} />
                         </mesh>
                         {/* Shelf High */}
-                        <mesh position={[0, h / 2 - 0.4, 0]}>
+                        <mesh position={[0, internalH / 2 - 0.4, 0]}>
                             <boxGeometry args={[innerW, thickness, d - 0.05]} />
                             <meshStandardMaterial map={texture} />
                         </mesh>
                         {/* Rod Top */}
-                        <mesh position={[0, h / 2 - 0.5, 0]}>
+                        <mesh position={[0, internalH / 2 - 0.5, 0]}>
                             <cylinderGeometry args={[0.01, 0.01, innerW - 0.01]} rotation={[0, 0, Math.PI / 2]} />
                             <meshStandardMaterial color="#aaa" metalness={0.8} roughness={0.2} />
                         </mesh>
                         {/* Rod Mid */}
-                        <mesh position={[0, -0.1, 0]}>
+                        <mesh position={[0, -internalH / 4 - 0.1, 0]}>
                             <cylinderGeometry args={[0.01, 0.01, innerW - 0.01]} rotation={[0, 0, Math.PI / 2]} />
                             <meshStandardMaterial color="#aaa" metalness={0.8} roughness={0.2} />
                         </mesh>
@@ -100,9 +113,9 @@ function ClosetModel({ width, height, depth, modules, melamine, hasDoors, doorsO
             case 'shelves': // Default 4 shelves
             default:
                 return (
-                    <group position={[xPos, 0, 0]}>
+                    <group position={[xPos, yOffset, 0]}>
                         {Array.from({ length: 4 }).map((_, i) => (
-                            <mesh key={i} position={[0, -h / 2 + (h / 5) * (i + 1), 0]}>
+                            <mesh key={i} position={[0, -internalH / 2 + (internalH / 5) * (i + 1), 0]}>
                                 <boxGeometry args={[innerW, thickness, d - 0.05]} />
                                 <meshStandardMaterial map={texture} />
                             </mesh>
@@ -112,69 +125,53 @@ function ClosetModel({ width, height, depth, modules, melamine, hasDoors, doorsO
         }
     };
 
+    const yBodyOffset = zocaloH / 2; // Offset for body parts to sit on zocalo
+    const numHinges = h > 1.5 ? 2 : 1; // 2 hinges for tall doors, 1 for small
+
     return (
         <group>
+            {/* Zocalo (Base) */}
+            <mesh position={[0, -h / 2 + zocaloH / 2, -0.02]}>
+                <boxGeometry args={[w, zocaloH, d - 0.04]} />
+                <meshStandardMaterial color="#1a1a1a" /> {/* Black or dark base usually */}
+            </mesh>
+
             {/* Back Panel */}
-            <mesh position={[0, 0, -d / 2]}>
-                <boxGeometry args={[w, h, thickness]} />
-                <meshStandardMaterial
-                    map={texture}
-                    roughness={0.6}
-                    metalness={0.1}
-                />
+            <mesh position={[0, yBodyOffset, -d / 2]}>
+                <boxGeometry args={[w, internalH, thickness]} />
+                <meshStandardMaterial map={texture} roughness={0.6} metalness={0.1} />
             </mesh>
 
             {/* Left Side Panel */}
-            <mesh position={[-w / 2 + thickness / 2, 0, 0]}>
-                <boxGeometry args={[thickness, h, d]} />
-                <meshStandardMaterial
-                    map={texture}
-                    roughness={0.6}
-                    metalness={0.1}
-                />
+            <mesh position={[-w / 2 + thickness / 2, yBodyOffset, 0]}>
+                <boxGeometry args={[thickness, internalH, d]} />
+                <meshStandardMaterial map={texture} roughness={0.6} metalness={0.1} />
             </mesh>
-
             {/* Right Side Panel */}
-            <mesh position={[w / 2 - thickness / 2, 0, 0]}>
-                <boxGeometry args={[thickness, h, d]} />
-                <meshStandardMaterial
-                    map={texture}
-                    roughness={0.6}
-                    metalness={0.1}
-                />
+            <mesh position={[w / 2 - thickness / 2, yBodyOffset, 0]}>
+                <boxGeometry args={[thickness, internalH, d]} />
+                <meshStandardMaterial map={texture} roughness={0.6} metalness={0.1} />
             </mesh>
 
             {/* Top Panel */}
             <mesh position={[0, h / 2 - thickness / 2, 0]}>
                 <boxGeometry args={[w, thickness, d]} />
-                <meshStandardMaterial
-                    map={texture}
-                    roughness={0.6}
-                    metalness={0.1}
-                />
+                <meshStandardMaterial map={texture} roughness={0.6} metalness={0.1} />
             </mesh>
 
-            {/* Bottom Panel */}
-            <mesh position={[0, -h / 2 + thickness / 2, 0]}>
+            {/* Bottom Panel (Above Zocalo) */}
+            <mesh position={[0, -h / 2 + zocaloH + thickness / 2, 0]}>
                 <boxGeometry args={[w, thickness, d]} />
-                <meshStandardMaterial
-                    map={texture}
-                    roughness={0.6}
-                    metalness={0.1}
-                />
+                <meshStandardMaterial map={texture} roughness={0.6} metalness={0.1} />
             </mesh>
 
             {/* Module Dividers */}
             {Array.from({ length: modules - 1 }).map((_, i) => {
                 const x = -w / 2 + moduleWidth * (i + 1);
                 return (
-                    <mesh key={i} position={[x, 0, 0]}>
-                        <boxGeometry args={[thickness, h - thickness * 2, d - thickness]} />
-                        <meshStandardMaterial
-                            map={texture}
-                            roughness={0.6}
-                            metalness={0.1}
-                        />
+                    <mesh key={i} position={[x, yBodyOffset, 0]}>
+                        <boxGeometry args={[thickness, internalH - thickness * 2, d - thickness]} />
+                        <meshStandardMaterial map={texture} roughness={0.6} metalness={0.1} />
                     </mesh>
                 );
             })}
@@ -189,23 +186,25 @@ function ClosetModel({ width, height, depth, modules, melamine, hasDoors, doorsO
                 );
             })}
 
-            {/* Doors (Conditional & Rotatable) */}
+            {/* Doors with Hinges */}
             {hasDoors && (
                 <>
-                    {/* Left Door - Pivots on Left Edge */}
-                    <group
-                        position={[-w / 2, 0, d / 2 + 0.02]}
-                        rotation={[0, doorsOpen ? -Math.PI / 1.5 : 0, 0]}
-                    >
-                        <mesh position={[w / 4, 0, 0]}> {/* Offset to center relative to pivot */}
-                            <boxGeometry args={[w / 2 + 0.01, h - 0.05, 0.018]} />
-                            <meshStandardMaterial
-                                map={texture}
-                                roughness={0.4}
-                                transparent
-                                opacity={0.95}
-                            />
+                    {/* Left Door */}
+                    <group position={[-w / 2, yBodyOffset, d / 2 + 0.02]} rotation={[0, doorsOpen ? -Math.PI / 1.5 : 0, 0]}>
+                        <mesh position={[w / 4, 0, 0]}>
+                            <boxGeometry args={[w / 2 + 0.01, internalH - 0.02, 0.018]} />
+                            <meshStandardMaterial map={texture} roughness={0.4} transparent opacity={0.95} />
                         </mesh>
+                        {/* Hinges Left */}
+                        {Array.from({ length: numHinges }).map((_, i) => {
+                            const yPos = numHinges === 1 ? 0 : (i === 0 ? internalH / 3 : -internalH / 3);
+                            return (
+                                <mesh key={i} position={[0, yPos, -0.02]}>
+                                    <cylinderGeometry args={[0.005, 0.005, 0.05]} />
+                                    <meshStandardMaterial color="#silver" metalness={1} roughness={0.2} />
+                                </mesh>
+                            )
+                        })}
                         {/* Handle */}
                         <mesh position={[w / 2 - 0.1, 0, 0.03]}>
                             <cylinderGeometry args={[0.01, 0.01, 0.2]} />
@@ -213,20 +212,22 @@ function ClosetModel({ width, height, depth, modules, melamine, hasDoors, doorsO
                         </mesh>
                     </group>
 
-                    {/* Right Door - Pivots on Right Edge */}
-                    <group
-                        position={[w / 2, 0, d / 2 + 0.02]}
-                        rotation={[0, doorsOpen ? Math.PI / 1.5 : 0, 0]}
-                    >
-                        <mesh position={[-w / 4, 0, 0]}> {/* Offset to center relative to pivot */}
-                            <boxGeometry args={[w / 2 + 0.01, h - 0.05, 0.018]} />
-                            <meshStandardMaterial
-                                map={texture}
-                                roughness={0.4}
-                                transparent
-                                opacity={0.95}
-                            />
+                    {/* Right Door */}
+                    <group position={[w / 2, yBodyOffset, d / 2 + 0.02]} rotation={[0, doorsOpen ? Math.PI / 1.5 : 0, 0]}>
+                        <mesh position={[-w / 4, 0, 0]}>
+                            <boxGeometry args={[w / 2 + 0.01, internalH - 0.02, 0.018]} />
+                            <meshStandardMaterial map={texture} roughness={0.4} transparent opacity={0.95} />
                         </mesh>
+                        {/* Hinges Right */}
+                        {Array.from({ length: numHinges }).map((_, i) => {
+                            const yPos = numHinges === 1 ? 0 : (i === 0 ? internalH / 3 : -internalH / 3);
+                            return (
+                                <mesh key={i} position={[0, yPos, -0.02]}>
+                                    <cylinderGeometry args={[0.005, 0.005, 0.05]} />
+                                    <meshStandardMaterial color="#silver" metalness={1} roughness={0.2} />
+                                </mesh>
+                            )
+                        })}
                         {/* Handle */}
                         <mesh position={[-w / 2 + 0.1, 0, 0.03]}>
                             <cylinderGeometry args={[0.01, 0.01, 0.2]} />
@@ -239,7 +240,7 @@ function ClosetModel({ width, height, depth, modules, melamine, hasDoors, doorsO
     );
 }
 
-export default function ClosetViewer3D({ width, height, depth, modules, melamine, hasDoors, doorsOpen, internalConfig, internalConfigExtras }) {
+export default function ClosetViewer3D({ width, height, depth, modules, melamine, hasDoors, doorsOpen, internalConfig, internalConfigExtras, zocaloHeight }) {
     const controlsRef = useRef();
 
     return (
@@ -287,6 +288,7 @@ export default function ClosetViewer3D({ width, height, depth, modules, melamine
                     doorsOpen={doorsOpen}
                     internalConfig={internalConfig}
                     internalConfigExtras={internalConfigExtras}
+                    zocaloHeight={zocaloHeight}
                 />
 
                 {/* Ground plane for shadows */}

@@ -1,15 +1,15 @@
 import { useState } from 'react';
 import { useConfiguratorStore } from '../store/configuratorStore';
 import ClosetViewer3D from '../components/ClosetViewer3D';
-import materialsData from '../../../data/materials.json';
+import { materialsData } from '../data/materials';
 import { FaRuler, FaPalette, FaCalculator } from 'react-icons/fa';
 import toast from 'react-hot-toast';
 
 export default function ClosetConfigurator() {
     const {
         width, height, depth, modules,
-        melamine, thickness, hasDoors, doorsOpen, internalConfig, internalConfigExtras,
-        setDimension, setMelamine, setThickness, setHasDoors, setDoorsOpen, setModuleType, setInternalConfigExtra
+        melamine, thickness, zocaloHeight, hasDoors, doorsOpen, internalConfig, internalConfigExtras,
+        setDimension, setMelamine, setThickness, setZocaloHeight, setHasDoors, setDoorsOpen, setModuleType, setInternalConfigExtra
     } = useConfiguratorStore();
 
     const [showCustomerForm, setShowCustomerForm] = useState(false);
@@ -20,7 +20,7 @@ export default function ClosetConfigurator() {
         email: ''
     });
 
-    const selectedMaterial = materialsData.melamine.find(m => m.id === melamine);
+    const selectedMaterial = materialsData.melamine.find(m => m.id === melamine) || materialsData.melamine[0];
     const materialCost = thickness === 15 ? selectedMaterial.thickness_15mm : selectedMaterial.thickness_18mm;
 
     // Simple pricing calculation (will be replaced by backend API)
@@ -109,26 +109,7 @@ export default function ClosetConfigurator() {
                         {/* Tab: Dimensions */}
                         {activeTab === 'dimensions' && (
                             <div className="space-y-8 animate-fadeIn">
-                                {/* Presets */}
-                                <div>
-                                    <h3 className="text-sm font-bold text-gray-900 uppercase tracking-wider mb-4">Medidas Predefinidas</h3>
-                                    <div className="grid grid-cols-3 gap-3">
-                                        {presets.map((preset) => (
-                                            <button
-                                                key={preset.name}
-                                                onClick={() => {
-                                                    setDimension('width', preset.width);
-                                                    setDimension('height', preset.height);
-                                                    setDimension('depth', preset.depth);
-                                                    setDimension('modules', preset.modules);
-                                                }}
-                                                className="px-3 py-2 text-xs font-medium bg-gray-100 hover:bg-brand-wood hover:text-white rounded-lg transition-colors border border-gray-200"
-                                            >
-                                                {preset.name}
-                                            </button>
-                                        ))}
-                                    </div>
-                                </div>
+
 
                                 {/* Sliders */}
                                 <div className="space-y-6">
@@ -136,7 +117,6 @@ export default function ClosetConfigurator() {
                                         { label: 'Ancho Total', val: width, set: 'width', min: 1000, max: 4000, step: 100 },
                                         { label: 'Altura', val: height, set: 'height', min: 1800, max: 2800, step: 100 },
                                         { label: 'Profundidad', val: depth, set: 'depth', min: 400, max: 800, step: 50 },
-                                        { label: 'Cantidad de Módulos', val: modules, set: 'modules', min: 1, max: 6, step: 1 }
                                     ].map((control) => (
                                         <div key={control.label}>
                                             <div className="flex justify-between mb-2">
@@ -155,12 +135,57 @@ export default function ClosetConfigurator() {
                                         </div>
                                     ))}
                                 </div>
+
+                                <div className="pt-4 border-t border-gray-100">
+                                    <h3 className="text-sm font-bold text-gray-900 uppercase tracking-wider mb-4">Altura de Zócalo</h3>
+                                    <div className="flex p-1 bg-gray-100 rounded-lg">
+                                        {[8, 10, 12].map((h) => (
+                                            <button
+                                                key={h}
+                                                onClick={() => setZocaloHeight(h)}
+                                                className={`flex-1 py-2 text-sm font-medium rounded-md transition-all ${zocaloHeight === h
+                                                    ? 'bg-white text-brand-wood shadow-sm'
+                                                    : 'text-gray-500 hover:text-gray-700'
+                                                    }`}
+                                            >
+                                                {h}cm
+                                            </button>
+                                        ))}
+                                    </div>
+                                </div>
                             </div>
                         )}
 
                         {/* Tab: Layout/Distribution */}
                         {activeTab === 'layout' && (
                             <div className="space-y-8 animate-fadeIn">
+                                {/* Modules Configuration (Moved from Dimensions) */}
+                                <div className="bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
+                                    <div className="flex justify-between mb-2">
+                                        <div>
+                                            <h3 className="text-sm font-bold text-gray-900 uppercase tracking-wider">Cantidad de Módulos</h3>
+                                            <p className="text-xs text-gray-500">Divisiones verticales del clóset</p>
+                                        </div>
+                                        <span className="text-lg font-bold text-brand-wood bg-brand-wood/10 px-3 py-1 rounded-lg h-fit">{modules}</span>
+                                    </div>
+                                    <input
+                                        type="range"
+                                        min="1"
+                                        max="6"
+                                        step="1"
+                                        value={modules}
+                                        onChange={(e) => setDimension('modules', parseInt(e.target.value))}
+                                        className="w-full accent-brand-wood h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
+                                    />
+                                    <div className="flex justify-between text-xs text-gray-400 mt-2 px-1">
+                                        <span>1</span>
+                                        <span>2</span>
+                                        <span>3</span>
+                                        <span>4</span>
+                                        <span>5</span>
+                                        <span>6</span>
+                                    </div>
+                                </div>
                                 {/* Doors Configuration */}
                                 <div className="bg-gray-50 p-4 rounded-xl border border-gray-100">
                                     <h3 className="text-sm font-bold text-gray-900 uppercase tracking-wider mb-4">Configuración de Puertas</h3>
@@ -307,6 +332,8 @@ export default function ClosetConfigurator() {
                                         ))}
                                     </div>
                                 </div>
+
+
                             </div>
                         )}
                     </div>
@@ -340,6 +367,7 @@ export default function ClosetConfigurator() {
                         doorsOpen={doorsOpen}
                         internalConfig={internalConfig}
                         internalConfigExtras={internalConfigExtras}
+                        zocaloHeight={zocaloHeight}
                     />
                 </div>
             </div>

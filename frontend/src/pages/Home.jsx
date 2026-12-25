@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { FaCubes, FaUtensils, FaArrowRight, FaStar, FaCheck } from 'react-icons/fa';
+import { FaCubes, FaUtensils, FaArrowRight, FaStar, FaCheck, FaTools } from 'react-icons/fa';
 import { FiArrowRight } from 'react-icons/fi';
 
 export default function Home() {
@@ -141,6 +141,41 @@ export default function Home() {
                         </div>
                     </div>
 
+                </div>
+
+                {/* Discreet B2B CNC Banner for Workshops & Manufacturers */}
+                <div className="max-w-7xl mx-auto mt-8">
+                    <Link
+                        to="/maquila-b2b"
+                        className="group flex flex-col md:flex-row items-start md:items-center justify-between gap-6 bg-white rounded-2xl p-6 sm:p-8 shadow-md hover:shadow-xl transition-all duration-300 border border-brand-border/60"
+                    >
+                        <div className="flex items-start sm:items-center gap-5">
+                            <div className="p-4 bg-brand-secondary rounded-xl text-brand-wood group-hover:bg-brand-wood group-hover:text-white transition-colors duration-300 flex-shrink-0">
+                                <FaTools className="text-2xl" />
+                            </div>
+                            <div>
+                                <div className="flex flex-wrap items-center gap-2.5 mb-1.5">
+                                    <span className="bg-brand-accent/15 text-brand-accent text-xs font-bold px-3 py-0.5 rounded-full uppercase tracking-wide">
+                                        B2B • Monterrey
+                                    </span>
+                                    <span className="text-xs font-medium text-gray-500">
+                                        Para talleres, carpinteros y fabricantes
+                                    </span>
+                                </div>
+                                <h3 className="text-xl sm:text-2xl font-bold text-brand-dark group-hover:text-brand-wood transition-colors">
+                                    ¿Tienes taller o fabricas mobiliario? Conoce nuestra Maquila CNC B2B
+                                </h3>
+                                <p className="text-gray-600 text-sm sm:text-base mt-1 max-w-2xl">
+                                    Corte CNC industrial en cama completa (MDF, melamina y triplay), despiece técnico y piezas listas para ensamblar.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div className="inline-flex items-center gap-2 text-brand-wood font-semibold whitespace-nowrap group-hover:text-brand-accent group-hover:translate-x-1 transition-all flex-shrink-0">
+                            <span>Ver servicio B2B</span>
+                            <FaArrowRight />
+                        </div>
+                    </Link>
                 </div>
             </section>
 
